@@ -41,7 +41,53 @@ $$
 1. This package is dependent on **Google Earth Engine** (example given in Vignettes section), please use
 your Google Earth Engine credentials. 
 
-## Installation
+## Python Environment
+
+First, check if you already have Python on your system:
+```{r python-check, eval = FALSE}
+install.packages("reticulate") # if you don't already have it
+library(reticulate)
+
+reticulate::py_available()
+```
+
+If this returns "TRUE", great! If it returns "FALSE", continue to next step.
+
+To install Python on your system:
+```{r python-install, eval = FALSE}
+reticulate::py_discover_config()
+```
+
+You should see something like this:
+```
+python: C:/path/to/python/executable/python.exe
+```
+*SAVE THIS PATH!* We will be using it to set up your Python environment!
+
+Now, set up your Python environment
+```{r py-env-setup, eval = FALSE}
+install.packages("rgee") # if you don't already have it
+library(rgee)
+
+rgee::ee_install_set_pyenv(
+  py_path = "C:/path/to/python/executable/python.exe", # path we just saved
+  py_env = "rgee"
+)
+```
+
+You will be asked to restart your R session, select yes.
+
+Now to check if it worked, in your new R session:
+```{r check, eval = FALSE}
+library(rgee)
+rgee::ee_check()
+```
+
+This should verify if Python was installed, and which version is being used. Now your Python Environment has been set up! :)
+
+Thanks to [Milos Makes Maps](https://www.youtube.com/@milos-makes-maps) for the awesome tutorial! 
+
+## Package Installation
 
 You can install the development version of albedofindr from [GitHub](https://github.com/) with:
 
